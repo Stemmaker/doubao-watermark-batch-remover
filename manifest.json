@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Doubao Watermark Batch Remover and Downloader",
+  "version": "1.0.0",
+  "description": "Detect Doubao images, remove watermarks via raw URLs, and batch download with unified naming.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.doubao.com/*",
+    "https://*.doubao.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "page-inject.js"
+      ],
+      "matches": [
+        "https://www.doubao.com/*",
+        "https://*.doubao.com/*"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.doubao.com/*",
+        "https://*.doubao.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Doubao Downloader",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  }
+}
